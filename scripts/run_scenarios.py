@@ -89,7 +89,8 @@ def main() -> int:
     alt = Engine(panel, assumptions=a, spec_label=alt_label)
     alt_rows = {n: alt.run(sh, alt.lgd_addon_for(n), N_SIMS, SEED)["summary"] for n, sh in alt.scenarios.items()}
     alt_df = pd.DataFrame(alt_rows).T[["peak_delinq_median", "cum_loss_pct_ead_median"]]
-    cmp = alt_df.join(summary[["peak_delinq_median", "cum_loss_pct_ead_median"]], lsuffix="_alt", rsuffix="_chosen")
+    chosen_df = summary[["peak_delinq_median", "cum_loss_pct_ead_median"]]
+    cmp = alt_df.add_suffix("_alt").join(chosen_df.add_suffix("_chosen"))
     print(alt_label)
     print(cmp.round(2).to_string())
     cmp.to_csv("reports/model_uncertainty.csv")

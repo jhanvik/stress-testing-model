@@ -219,17 +219,17 @@ leaves its band.
 
 ```zsh
 git clone https://github.com/jhanvik/stress-testing-model.git && cd stress-testing-model
-uv sync                                   # install pinned dependencies
-cp .env.example .env                      # then put your free FRED API key in .env
-make data                                 # download FRED series, build the quarterly panel
-make analyse                              # stationarity tests, specification search, backtests
-make scenarios                            # scenario projections, losses, reverse stress, replication
-make app                                  # interactive dashboard
-make test                                 # pytest
+uv sync                                          # install pinned dependencies
+cp .env.example .env                             # then put your free FRED API key in .env
+uv run python scripts/download_data.py           # download FRED series, build the quarterly panel
+uv run python scripts/stationarity_report.py     # ADF + KPSS on levels and transformed series
+uv run python scripts/fit_model.py               # specification search, diagnostics, backtests
+uv run python scripts/run_scenarios.py           # scenarios, losses, sensitivity, reverse stress, replication
+uv run streamlit run app/streamlit_app.py        # interactive dashboard
+uv run pytest -q                                 # tests (synthetic data, no API key needed)
 ```
 
-Everything the scripts write goes to `reports/` (CSV tables and PNG figures). `make` is optional: each target is a one-line
-`uv run` command in the Makefile.
+Everything the scripts write goes to `reports/` (CSV tables and PNG figures).
 
 A Docker image for the dashboard is defined in `Dockerfile` (not built in CI). The data is not baked in; mount your own `data/` folder:
 
