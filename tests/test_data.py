@@ -1,5 +1,11 @@
 import pandas as pd
-from stress_testing_model.data import SERIES, build_panel, download_raw, to_quarterly
+from stress_testing_model.data import (
+    SERIES,
+    build_panel,
+    download_raw,
+    interior_gaps,
+    to_quarterly,
+)
 
 
 class FakeFred:
@@ -51,3 +57,25 @@ def test_cache_is_used_and_refresh_refetches(tmp_path):
     download_raw(fred, tmp_path, refresh=True)
     assert len(fred.calls) == 2 * len(SERIES)
     assert (tmp_path / "manifest.json").exists()
+
+
+def test_single_missing_month_is_interpolated():
+    idx = pd.date_range("2000-01-01", "2000-06-01", freq="MS")
+    s = pd.Series([1.0, 2.0, 3.0, 4.0, None, 6.0], index=idx)  # May missing
+    q = to_quarterly(s, monthly=True)
+    assert q.notna().all()
+    assert q.iloc[1] == 5.0  # mean of 4, 5 (interpolated), 6
+
+
+def test_two_consecutive_missing_months_leave_the_quarter_missing():
+    idx = pd.date_range("2000-01-01", "2000-06-01", freq="MS")
+    s = pd.Series([1.0, 2.0, 3.0, 4.0, None, None], index=idx)
+    q = to_quarterly(s, monthly=True)
+    assert q.iloc[0] == 2.0
+    assert q.dropna().shape[0] == 1
+
+
+def test_interior_gaps_ignores_leading_and_trailing_nans():
+    idx = pd.date_range("2000-01-01", "2000-06-01", freq="MS")
+    s = pd.Series([None, 1.0, None, 3.0, 4.0, None], index=idx)
+    assert interior_gaps(s) == [pd.Timestamp("2000-03-01")]

@@ -47,8 +47,20 @@ def download_raw(fred: FredLike, raw_dir: Path, *, refresh: bool = False) -> dic
     return out
 
 
+def interior_gaps(s: pd.Series) -> list[pd.Timestamp]:
+    """Missing observations between the first and last valid value."""
+    valid = s.loc[s.first_valid_index() : s.last_valid_index()]
+    return list(valid.index[valid.isna()])
+
+
 def to_quarterly(s: pd.Series, *, monthly: bool) -> pd.Series:
-    """Quarter-start index. Monthly series are averaged, complete quarters only."""
+    """Quarter-start index. Monthly series are averaged, complete quarters only.
+
+    A single missing month inside a monthly series is linearly interpolated
+    (``limit=1``); longer gaps leave the quarter missing, so it is dropped.
+    """
+    if monthly:
+        s = s.interpolate(limit=1, limit_area="inside")
     grouped = s.dropna().resample("QS")
     needed = 3 if monthly else 1
     return grouped.mean().where(grouped.count() >= needed)
