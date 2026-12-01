@@ -122,7 +122,7 @@ table = pd.DataFrame(
     },
     index=[q.strftime("%Y Q") + str((q.month - 1) // 3 + 1) for q in idx],
 )
-st.dataframe(table.round(2), use_container_width=True)
+st.dataframe(table.round(2), width="stretch")
 
 with st.expander("Model and limitations"):
     st.write(f"Specification (chosen by BIC on data to 2015Q4): `{eng.spec.label()}`")
