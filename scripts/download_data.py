@@ -5,6 +5,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 from fredapi import Fred
+
 from stress_testing_model.data import MONTHLY, build_panel, download_raw, interior_gaps
 
 

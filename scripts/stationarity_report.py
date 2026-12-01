@@ -3,6 +3,7 @@
 from pathlib import Path
 
 import pandas as pd
+
 from stress_testing_model.stationarity import stationarity_table, transform_panel
 
 

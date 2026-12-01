@@ -1,4 +1,5 @@
 import pandas as pd
+
 from stress_testing_model.data import (
     SERIES,
     build_panel,

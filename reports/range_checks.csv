@@ -1,0 +1,4 @@
+,d_unrate,gdp_growth,d_fedfunds,hpi_growth
+baseline,True,True,True,True
+adverse,True,True,True,True
+severely_adverse,True,True,True,True

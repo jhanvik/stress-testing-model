@@ -5,11 +5,16 @@ build/
 dist/
 wheels/
 *.egg-info
+.pytest_cache/
+.ruff_cache/
 
 # Virtual environments
 .venv
 
+# Secrets and OS files
 .env
+.DS_Store
+
+# Data (downloaded locally from FRED by scripts/download_data.py; not redistributed)
 data/raw/
 data/processed/
-.DS_Store
