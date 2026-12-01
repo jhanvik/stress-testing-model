@@ -37,6 +37,15 @@ All numbers are produced by the code in this repo from FRED data retrieved on 20
 
 ![Scenario projections](reports/figures/scenarios.png)
 
+## Interactive dashboard
+
+`app/streamlit_app.py` lets you change the unemployment, GDP, house-price and policy-rate shocks and the LGD and exposure
+assumptions, then shows delinquency, charge-off, PD and loss paths, with a warning when a scenario moves a driver outside the
+range the model was estimated on. It uses 1,000 simulations for speed, so its figures differ slightly from the
+5,000-simulation tables below.
+
+![Dashboard](docs/dashboard.png)
+
 ## Scenarios and results
 
 The severely adverse scenario is sized from the 2007-10 downturn measured in the same data (unemployment +5.5 pp,
